@@ -80,7 +80,7 @@ function MyProducts({
       );
 
       onMessage?.(
-        "Backend server se connection nahi ho raha"
+        "Server Eroor  Plese check the server connection"
       );
     } finally {
       setLoading(false);

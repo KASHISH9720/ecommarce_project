@@ -63,7 +63,7 @@ function Home() {
       }
     } catch (error) {
       console.error(error);
-      setMessage("Backend server se connection nahi ho raha");
+      setMessage("The Backend Server is not responding. Please check the server connection.");
     } finally {
       setLoading(false);
     }
@@ -114,7 +114,7 @@ function Home() {
       }
 
       if (authMode === "register") {
-        setMessage("Registration successful. Ab login karo.");
+        setMessage("Registration successful.");
 
         setForm({
           name: "",
@@ -143,7 +143,7 @@ function Home() {
       setMessage(`Welcome ${data.user.name} 👋`);
     } catch (error) {
       console.error(error);
-      setMessage("Server error. Backend check karo.");
+      setMessage("Server error. check the server.");
     }
   };
 
@@ -574,7 +574,7 @@ function Home() {
 
         <div className="sustainability-content">
 
-          <span>WHY REWEAR?</span>
+          <span>WHY Swap Style?</span>
 
           <h2>
             Style should never
@@ -583,7 +583,7 @@ function Home() {
           </h2>
 
           <p>
-            ReWear makes it easy to discover,
+            Swap Style makes it easy to discover,
             exchange and reuse fashion. Every
             item you give a second life helps
             reduce waste and keeps clothes
@@ -617,7 +617,7 @@ function Home() {
       <footer className="footer">
 
         <div className="footer-brand">
-          <h2>ReWear</h2>
+          <h2>Swap Style </h2>
           <p>
             Give clothes a second life.
           </p>
@@ -648,7 +648,7 @@ function Home() {
       </footer>
 
       <div className="footer-bottom">
-        © 2026 ReWear — Clothing Swap Marketplace
+        © 2026 Swap Style — Clothing Swap Marketplace
       </div>
 
       {/* AUTH MODAL */}
