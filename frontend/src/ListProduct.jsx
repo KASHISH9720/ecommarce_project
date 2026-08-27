@@ -1,8 +1,7 @@
+import { API_URL } from "./api";
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import "./App.css";
-
-const API_URL = "http://localhost:5000";
 
 function ListProduct() {
   const navigate = useNavigate();

@@ -1,3 +1,4 @@
+import { API_URL, resolveImageUrl } from "./api";
 import { useEffect, useState } from "react";
 import {
   BrowserRouter,
@@ -17,8 +18,6 @@ import Wishlist from "./Wishlist";
 import Orders from "./Orders";
 import SwapProduct from "./SwapProduct";
 
-
-const API_URL = "http://localhost:5000";
 
 function Home() {
   const navigate = useNavigate();
@@ -482,7 +481,7 @@ function Home() {
 
                   {product.image ? (
                     <img
-                      src={product.image}
+                      src={resolveImageUrl(product.image)}
                       alt={product.title}
                       className="product-image"
                     />

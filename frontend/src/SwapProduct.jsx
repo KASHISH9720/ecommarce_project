@@ -1,7 +1,6 @@
+import { API_URL, resolveImageUrl } from "./api";
 import { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
-
-const API_URL = "http://localhost:5000";
 
 // Default fashion image
 const DEFAULT_IMAGE =
@@ -58,20 +57,7 @@ function SwapProduct() {
       return DEFAULT_IMAGE;
     }
 
-    // Already complete URL
-    if (
-      product.image.startsWith("http://") ||
-      product.image.startsWith("https://")
-    ) {
-      return product.image;
-    }
-
-    // Backend uploaded image
-    if (product.image.startsWith("/")) {
-      return `${API_URL}${product.image}`;
-    }
-
-    return `${API_URL}/${product.image}`;
+    return resolveImageUrl(product.image);
   };
 
   const handleConfirmSwap = async () => {

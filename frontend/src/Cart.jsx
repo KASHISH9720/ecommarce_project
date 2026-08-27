@@ -1,8 +1,7 @@
+import { API_URL, resolveImageUrl } from "./api";
 import { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import "./App.css";
-
-const API_URL = "http://localhost:5000";
 
 function Cart() {
   const navigate = useNavigate();
@@ -54,12 +53,14 @@ function Cart() {
   const removeItem = async (productId) => {
     try {
       const response = await fetch(
-        `${API_URL}/api/cart/remove/${productId}`,
+        `${API_URL}/api/cart/remove`,
         {
           method: "DELETE",
           headers: {
+            "Content-Type": "application/json",
             Authorization: `Bearer ${token}`,
           },
+          body: JSON.stringify({ productId }),
         }
       );
 
@@ -190,7 +191,7 @@ function Cart() {
 
                       <img
                         src={
-                          product?.image ||
+                          resolveImageUrl(product?.image) ||
                           "https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=700&q=85"
                         }
                         alt={product?.title}

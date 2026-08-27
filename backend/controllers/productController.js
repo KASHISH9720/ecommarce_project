@@ -31,7 +31,7 @@ const createProduct = async (req, res) => {
 
     const image = req.file
       ? `/uploads/${req.file.filename}`
-      : "";
+      : (req.body.image || "");
 
     const product = await Product.create({
       title,
@@ -284,6 +284,8 @@ const updateProduct = async (req, res) => {
     if (req.file) {
       product.image =
         `/uploads/${req.file.filename}`;
+    } else if (req.body.image !== undefined) {
+      product.image = req.body.image || "";
     }
 
     await product.save();

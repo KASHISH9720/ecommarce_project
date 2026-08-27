@@ -1,6 +1,5 @@
+import { API_URL } from "./api";
 import { useState } from "react";
-
-const API_URL = "http://localhost:5000";
 
 function AddProduct({ token, onProductCreated, onMessage, onClose }) {
   const [form, setForm] = useState({

@@ -1,8 +1,7 @@
+import { API_URL, resolveImageUrl } from "./api";
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import "./App.css";
-
-const API_URL = "http://localhost:5000";
 
 function Orders() {
   const token = localStorage.getItem("token");
@@ -23,7 +22,7 @@ function Orders() {
 
     try {
       const response = await fetch(
-        `${API_URL}/api/orders/my-orders`,
+        `${API_URL}/api/orders`,
         {
           headers: {
             Authorization: `Bearer ${token}`,
@@ -203,7 +202,7 @@ function Orders() {
 
                         <img
                           src={
-                            item.product?.image ||
+                            resolveImageUrl(item.product?.image) ||
                             "https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=500&q=85"
                           }
                           alt={item.title}

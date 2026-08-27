@@ -1,6 +1,5 @@
+import { API_URL, resolveImageUrl } from "./api";
 import { useEffect, useState } from "react";
-
-const API_URL = "http://localhost:5000";
 
 function MyProducts({
   token,
@@ -9,6 +8,13 @@ function MyProducts({
   onProductsChanged,
   onClose,
 }) {
+  const resolvedToken =
+    token || localStorage.getItem("token") || "";
+
+  const resolvedUser =
+    user ||
+    JSON.parse(localStorage.getItem("user") || "null");
+
   const [products, setProducts] = useState([]);
   const [loading, setLoading] = useState(true);
 
@@ -29,13 +35,13 @@ function MyProducts({
 
   useEffect(() => {
     loadMyProducts();
-  }, []);
+  }, [resolvedToken, resolvedUser?._id, resolvedUser?.id]);
 
   const getCurrentUserId = () => {
     return (
-      user?._id ||
-      user?.id ||
-      user?.user?._id ||
+      resolvedUser?._id ||
+      resolvedUser?.id ||
+      resolvedUser?.user?._id ||
       ""
     ).toString();
   };
@@ -140,7 +146,7 @@ function MyProducts({
       return;
     }
 
-    if (!token) {
+    if (!resolvedToken) {
       onMessage?.("Please login first");
       return;
     }
@@ -173,7 +179,7 @@ function MyProducts({
           method: "PUT",
           headers: {
             "Content-Type": "application/json",
-            Authorization: `Bearer ${token}`,
+            Authorization: `Bearer ${resolvedToken}`,
           },
           body: JSON.stringify({
             title: editForm.title.trim(),
@@ -245,7 +251,7 @@ function MyProducts({
       return;
     }
 
-    if (!token) {
+    if (!resolvedToken) {
       onMessage?.("Please login first");
       return;
     }
@@ -258,7 +264,7 @@ function MyProducts({
         {
           method: "DELETE",
           headers: {
-            Authorization: `Bearer ${token}`,
+            Authorization: `Bearer ${resolvedToken}`,
           },
         }
       );
@@ -317,7 +323,7 @@ function MyProducts({
 
       <p className="muted">
         Products listed by{" "}
-        {user?.name || "you"}.
+        {resolvedUser?.name || "you"}.
       </p>
 
       {/* SELLER STATS */}
@@ -390,7 +396,7 @@ function MyProducts({
 
                 {product.image ? (
                   <img
-                    src={product.image}
+                    src={resolveImageUrl(product.image)}
                     alt={product.title}
                   />
                 ) : (
